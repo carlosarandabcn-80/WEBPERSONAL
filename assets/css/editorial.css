@@ -13,7 +13,7 @@ svg { width:1.4rem; height:1.4rem; fill:currentColor }
 .topbar { background:#161716; color:white; position:relative; z-index:3; border-bottom:1px solid #323431 }
 .mast { margin:auto; max-width:108rem; padding:0 var(--gutter); min-height:4.25rem; display:flex; align-items:center; gap:clamp(1rem,3vw,3rem) }
 .brand { display:inline-flex; align-items:center; gap:.9rem; margin-right:auto; text-decoration:none; white-space:nowrap; font-size:1.02rem; font-weight:600; letter-spacing:-.03em }
-.brand img { width:2.55rem; height:2.55rem; object-fit:contain; filter:brightness(0) invert(1) }
+.brand img { width:2.55rem; height:2.55rem; object-fit:cover; border-radius:6px; flex:none }
 .nav-panel { display:flex; flex-wrap:wrap; gap:clamp(.65rem,1.7vw,2rem); align-items:center }
 .nav-panel a,.social,.menu-button { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; text-decoration:none }
 .nav-panel a:hover,.nav-panel [aria-current],.colophon a:hover { text-decoration:underline; text-underline-offset:.4em }
