@@ -12,7 +12,8 @@
     setOpen(false);
   }
   resize();
-  mobile.addEventListener('change', resize);
+  if (typeof mobile.addEventListener === 'function') mobile.addEventListener('change', resize);
+  else mobile.addListener(resize);
   button.addEventListener('click', () => setOpen(nav.hidden));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
@@ -25,7 +26,8 @@
     link.addEventListener('click', () => {
       if (!mobile.matches) return;
       setOpen(false);
-      const target = document.querySelector(link.hash);
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
       target.setAttribute('tabindex', '-1');
       target.focus({preventScroll: true});
     });
