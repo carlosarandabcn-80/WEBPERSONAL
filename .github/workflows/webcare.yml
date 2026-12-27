@@ -1,0 +1,26 @@
+name: Verificación Webcare
+on:
+  push:
+    branches: [webcare/mantenimiento-20261227]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar la rama sin desplegar
+        run: |
+          set -euo pipefail
+          php -v
+          for f in index.php plantillas/*.php; do php -l "$f"; done
+          php -S 127.0.0.1:8080 > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 4 --retry-connrefused -D "$RUNNER_TEMP/headers" http://127.0.0.1:8080/index.php -o "$RUNNER_TEMP/page"
+          grep -i '^Content-Security-Policy:' "$RUNNER_TEMP/headers"
+          grep -q 'id="creaciones"' "$RUNNER_TEMP/page"
+          grep -q '</html>' "$RUNNER_TEMP/page"
+          if grep -Ei 'warning|fatal error|notice:' "$RUNNER_TEMP/server.log"; then exit 1; fi
